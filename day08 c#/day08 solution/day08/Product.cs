@@ -1,0 +1,29 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace day08
+{
+    public class Product : IComparable<Product>
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public double Price { get; set; }
+
+        public int CompareTo(Product other)
+        {
+            // If the other object is null, this one is "greater"
+            if (other == null) return 1;
+
+            // Use the built-in CompareTo for doubles to handle the logic
+            return this.Price.CompareTo(other.Price);
+        }
+
+        public override string ToString()
+        {
+            return $"{Id}: {Name} - ${Price}";
+        }
+    }
+}
